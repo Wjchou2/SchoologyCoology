@@ -1,0 +1,42 @@
+{
+  "name": "Schoology X",
+  "description": "Schedule, Calendar, Checklist, and more",
+  "version": "1.01",
+  "manifest_version": 3,
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "tabs",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "https://schoology.shschools.org/*"
+  ],
+
+  "icons": {
+    "16": "/images/logo.png",
+    "32": "/images/logo.png",
+    "48": "/images/logo.png",
+    "128": "/images/logo.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["pdf.js", "text.js", "images/*"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+"background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [        "*://*.schoology.com/*",
+"https://schoology.shschools.org/*",  
+      "https://*.schoology.com/*",
+        "https://*.schoologyapp.com/*"],
+      "css": ["Injectedstyles.css"],
+      "run_at": "document_end"
+    }
+  ]
+}
